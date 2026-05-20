@@ -1,16 +1,20 @@
-from llms.openai_model import call_openai
-from llms.groq_model import call_groq
-from llms.gemini_model import call_gemini
+import time
 
 def run_model(model, api_key, prompt):
+    t0 = time.time()
 
     if model == "OpenAI":
-        return call_openai(api_key, prompt)
-
-    elif model == "Groq":
-        return call_groq(api_key, prompt)
-
+        from llms.openai_model import call_openai
+        text = call_openai(api_key, prompt)
     elif model == "Gemini":
-        return call_gemini(api_key, prompt)
+        from llms.gemini_model import call_gemini
+        text = call_gemini(api_key, prompt)
+    elif model == "Groq":
+        from llms.groq_model import call_groq
+        text = call_groq(api_key, prompt)
 
-    return "Invalid model selected"
+    return {
+        "text":     text,
+        "tokens":   0,
+        "time_sec": round(time.time() - t0, 2),
+    }

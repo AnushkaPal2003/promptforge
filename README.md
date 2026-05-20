@@ -49,12 +49,9 @@ promptforge/
 ---
 
 ## Features
+- ⚡ Compare 3 prompts side-by-side
+- 🔀 Switch between OpenAI & Groq
+- 📊 Tone, word count & speed metrics per prompt
 
-- ⚡ Compare 3 prompts side-by-side in real time
-- 🔀 Switch between OpenAI, Gemini & Groq instantly  
-- 🧠 Memory-enabled multi-turn chat per session
-- 📋 Comparison history saved locally
-
----
-
+--- 
 *Built at `localhost:8501` — every great product starts local.*
